@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calc.</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="calculator-page">
+        <section class="calculator-card">
+            <header class="calculator-topbar">
+                <span class="app-name">Calc.</span>
+                <div class="top-icons">
+                    <!-- Placeholders for future features -->
+                    <span class="icon" title="Help">?</span>
+                    <span class="icon" title="Settings">⚙</span>
+                </div>
+            </header>
+
+            <div class="calculator-display">
+                <div class="expression" id="expression-display"></div>
+                <div class="current-value" id="main-display">0</div>
+            </div>
+
+            <div class="calculator-grid">
+                <!-- New Advanced Row -->
+                <button class="btn btn-function" data-key="s" id="btn-square" title="Square (s)">x²</button>
+                <button class="btn btn-function" data-key="r" id="btn-sqrt" title="Square Root (r)">√</button>
+                <button class="btn btn-function" data-key="i" id="btn-recip" title="Reciprocal (i)">1/x</button>
+                <button class="btn btn-function" data-key="n" id="btn-negate" title="Negate (n)">+/-</button>
+
+                <!-- Row 1 -->
+                <button class="btn btn-control" data-key="Escape" id="btn-ac">AC</button>
+                <button class="btn btn-control" data-key="Backspace" id="btn-c">C</button>
+                <button class="btn btn-operator" data-key="%" id="btn-percent">%</button>
+                <button class="btn btn-operator" data-key="/" id="btn-divide">÷</button>
+
+                <!-- Row 2 -->
+                <button class="btn btn-number" data-key="7">7</button>
+                <button class="btn btn-number" data-key="8">8</button>
+                <button class="btn btn-number" data-key="9">9</button>
+                <button class="btn btn-operator" data-key="*" id="btn-multiply">×</button>
+
+                <!-- Row 3 -->
+                <button class="btn btn-number" data-key="4">4</button>
+                <button class="btn btn-number" data-key="5">5</button>
+                <button class="btn btn-number" data-key="6">6</button>
+                <button class="btn btn-operator" data-key="-" id="btn-subtract">−</button>
+
+                <!-- Row 4 -->
+                <button class="btn btn-number" data-key="1">1</button>
+                <button class="btn btn-number" data-key="2">2</button>
+                <button class="btn btn-number" data-key="3">3</button>
+                <button class="btn btn-operator" data-key="+" id="btn-add">+</button>
+
+                <!-- Row 5 -->
+                <button class="btn btn-number btn-zero" data-key="0">0</button>
+                <button class="btn btn-number" data-key=".">.</button>
+                <button class="btn btn-equal" data-key="Enter" id="btn-equal">=</button>
+            </div>
+
+            <p class="keyboard-hint">
+                Tip: You can also use your keyboard (0–9, +, -, *, /, Enter, Backspace).
+            </p>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+:root {
+    /* "Shining Black Matte" Palette */
+    --bg-main: #050505;
+    --card-bg: #0F0F10;
+    --display-bg: #0A0A0A;
+
+    /* Text */
+    --text-primary: #EAEAEA;
+    --text-muted: #555555;
+    --text-accent: #3399FF;
+    /* Electric Blue */
+    --text-accent-glow: rgba(51, 153, 255, 0.4);
+    --text-danger: #FF4444;
+
+    /* Buttons */
+    --btn-bg: #141414;
+    --btn-bg-grad: linear-gradient(145deg, #181818, #101010);
+    --btn-shadow:
+        5px 5px 10px #080808,
+        -2px -2px 6px #222222;
+    /* Soft convex shadow */
+    --btn-border: 1px solid rgba(255, 255, 255, 0.05);
+
+    --btn-accent-bg: #1A1B22;
+    --btn-equal-bg: linear-gradient(135deg, #0A84FF, #0056B3);
+
+    /* Spacing & Sizes */
+    --card-radius: 28px;
+    --display-radius: 20px;
+    --btn-radius: 16px;
+
+    --font-stack: 'Inter', system-ui, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-stack);
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-primary);
+}
+
+.calculator-page {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.calculator-card {
+    width: 100%;
+    max-width: 380px;
+    background-color: var(--card-bg);
+    border-radius: var(--card-radius);
+    padding: 28px;
+
+    /* Premium "Floating" Shadow + Subtle Glow */
+    box-shadow:
+        0 20px 50px -10px rgba(0, 0, 0, 0.8),
+        0 0 1px 1px rgba(255, 255, 255, 0.05);
+    /* Edge light */
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle gloss reflection on top check */
+.calculator-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+/* Top Bar */
+.calculator-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px;
+}
+
+.app-name {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.top-icons .icon {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-left: 14px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.top-icons .icon:hover {
+    color: var(--text-primary);
+}
+
+/* Display Area */
+.calculator-display {
+    width: 100%;
+    height: 130px;
+    background-color: var(--display-bg);
+    border-radius: var(--display-radius);
+    /* Inset shadow for depth */
+    box-shadow: inset 2px 2px 5px #000000, inset -1px -1px 3px rgba(255, 255, 255, 0.05);
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.expression {
+    color: var(--text-muted);
+    font-size: 13px;
+    min-height: 20px;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    font-family: 'Roboto Mono', monospace;
+    /* Monospace for alignment */
+}
+
+.current-value {
+    color: var(--text-primary);
+    font-size: 42px;
+    font-weight: 400;
+    /* Thinner weight involves elegance */
+    text-align: right;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Button Grid */
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 60px;
+    /* Slightly shorter for tighter look */
+    gap: 14px;
+}
+
+/* Button Styles - The "Matte" Look */
+.btn {
+    appearance: none;
+    border: var(--btn-border);
+    border-radius: var(--btn-radius);
+    background: var(--btn-bg);
+    background-image: var(--btn-bg-grad);
+    box-shadow: var(--btn-shadow);
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    outline: none;
+}
+
+.btn:active,
+.btn.pressed {
+    transform: scale(0.96);
+    box-shadow: inset 3px 3px 6px #080808, inset -2px -2px 4px #202020;
+}
+
+/* Function Buttons (Top rows) */
+.btn-control {
+    color: var(--text-danger);
+    font-weight: 600;
+}
+
+.btn-function {
+    color: var(--text-accent);
+    font-size: 16px;
+}
+
+.btn-operator {
+    color: var(--text-accent);
+    font-size: 22px;
+    text-shadow: 0 0 8px var(--text-accent-glow);
+}
+
+/* Equal Button - The "Jewel" */
+.btn-equal {
+    background: var(--btn-equal-bg);
+    box-shadow: 0 5px 15px rgba(10, 132, 255, 0.3);
+    border: none;
+    color: white;
+}
+
+.btn-equal:active,
+.btn-equal.pressed {
+    box-shadow: 0 2px 8px rgba(10, 132, 255, 0.4);
+}
+
+.btn-zero {
+    grid-column: span 2;
+}
+
+/* Hint */
+.keyboard-hint {
+    text-align: center;
+    color: #333;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .calculator-grid {
+        gap: 10px;
+        grid-auto-rows: 56px;
+    }
+
+    .current-value {
+        font-size: 34px;
+    }
+
+    .calculator-card {
+        padding: 20px;
+    }
+}
